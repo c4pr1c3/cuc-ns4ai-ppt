@@ -50,7 +50,7 @@ output: revealjs::revealjs_presentation
 
 ```{.python .numberLines}
 from sklearn.ensemble import IsolationForest
-clf = IsolationForest(contamination=0.01).fit(X_normal)  # 只用正常样本
+clf = IsolationForest(contamination=0.02).fit(X_normal)  # 只用正常样本
 risk = -clf.score_samples(X_live)   # 越大越异常
 ```
 
@@ -107,7 +107,7 @@ risk = -clf.score_samples(X_live)   # 越大越异常
 * 目标含**模型行为 / 智能体（Agent）链**，不只网络主机
 * 分层评估：模型层 / 应用层 / Agentic 层
 * 评测集（自行核证）：AgentDojo、InjecAgent、JailbreakBench
-* 度量：攻击成功率（ASR）、鲁棒性曲线、HITL 拦截率
+* 度量：攻击成功率（ASR，**按模型分列**、声明成功判据层：工具执行 / 回答泄露）、鲁棒性曲线、人在回路（HITL）拦截率
 
 ---
 
